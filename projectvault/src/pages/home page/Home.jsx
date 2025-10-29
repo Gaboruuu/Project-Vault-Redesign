@@ -1,5 +1,4 @@
-import React from "react";
-import "./Home.css";
+import { Box } from "@mui/material";
 
 import BackGround from "./components/Background.jsx";
 import TopButton from "../../commons/components/TopButton.jsx";
@@ -15,7 +14,26 @@ function Home() {
   return (
     <>
       <Header />
-      <BackGround />
+      <Box
+        sx={{
+          background: `linear-gradient(to bottom, rgba(255, 255, 255, 0.9),rgba(255, 255, 255, 0.5)), url(${require("../../assets/background/overlay_1.jpg")})`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          justifyContent: "center",
+          display: "flex",
+        }}
+      >
+        <Box
+          sx={{
+            width: "62vw",
+            pt: "15vh",
+            pb: "10vh",
+          }}
+        >
+          <BackGround />
+        </Box>
+      </Box>
       <AboutPV />
       <ProjectDetail />
       <Question />

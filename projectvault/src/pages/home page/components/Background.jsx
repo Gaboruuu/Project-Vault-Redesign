@@ -1,11 +1,11 @@
 import React from "react";
-import "../css/Background.css"; // Import the stylesheet
-
-import instagram from "../../../assets/logos/insta.png";
-import x from "../../../assets/logos/X.png";
-import github from "../../../assets/logos/github.png";
-import facebook from "../../../assets/logos/facebook.png";
 import home from "../../../assets/background/home.png";
+import { Box, Button, Typography, IconButton } from "@mui/material";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import XIcon from "@mui/icons-material/X";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import FacebookIcon from "@mui/icons-material/Facebook";
 
 const Background = () => {
   const handleButtonClick = (destination) => {
@@ -13,50 +13,107 @@ const Background = () => {
   };
 
   return (
-    <div className="bgH-main-container">
-      <div className="bgH-compo-container">
-        <div className="bgH-item-container">
-          <h1>
-            welcome to gaboruu's {}
-            <span style={{ color: "blueviolet" }}>project vault</span>
-          </h1>
-          <span className="bgH-description">
-            Welcome to PROJECT VAULT, a project that represents a personal
-            portfolio of my life as a programmer.{" "}
-          </span>
-          <span className="bgH-contact">you can find me here</span>
-          <div className="bgH-buttons-container">
-            <button
-              onClick={() => handleButtonClick("https://github.com/Gaboruuu")}
-            >
-              <img src={github}></img>
-            </button>
-            <button
-              onClick={() =>
-                handleButtonClick("https://www.instagram.com/gaboruul/")
-              }
-            >
-              <img src={instagram}></img>
-            </button>
-            <button
-              onClick={() => handleButtonClick("https://twitter.com/gaboruuu")}
-            >
-              <img src={x}></img>
-            </button>
-            <button
-              onClick={() =>
-                handleButtonClick("https://www.facebook.com/iamgoobi/")
-              }
-            >
-              <img src={facebook}></img>
-            </button>
-          </div>
-        </div>
-        <div className="bgH-image-home">
-          <img src={home} />
-        </div>
-      </div>
-    </div>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        // backgroundColor: "rgba(135, 0, 0, 0.8)",
+      }}
+    >
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "start",
+          gap: 2,
+          width: "40%",
+        }}
+      >
+        <Typography
+          variant="h2"
+          sx={{
+            fontWeight: "bold",
+            textTransform: "capitalize",
+            textAlign: "start",
+          }}
+        >
+          welcome to gaboruu's{" "}
+          <Typography
+            component="span"
+            variant="h2"
+            sx={{ color: "blueviolet", fontWeight: "bold" }}
+          >
+            project vault
+          </Typography>
+        </Typography>
+
+        <Typography variant="body1" sx={{ textAlign: "start", width: "80%" }}>
+          Welcome to PROJECT VAULT, a project that represents a personal
+          portfolio of my life as a programmer.
+        </Typography>
+
+        <Typography
+          variant="body2"
+          sx={{
+            textAlign: "start",
+            mt: 2,
+            fontWeight: "bold",
+            textTransform: "uppercase",
+          }}
+        >
+          you can find me here
+        </Typography>
+
+        <Box
+          sx={{
+            display: "flex",
+            gap: 1,
+            mt: 1,
+            margin: 0,
+          }}
+        >
+          <IconButton
+            onClick={() => handleButtonClick("https://github.com/Gaboruuu")}
+            sx={{ color: "inherit" }}
+          >
+            <GitHubIcon />
+          </IconButton>
+          <IconButton
+            onClick={() =>
+              handleButtonClick("https://www.instagram.com/gaboruul/")
+            }
+            sx={{ color: "inherit" }}
+          >
+            <InstagramIcon />
+          </IconButton>
+          <IconButton
+            onClick={() => handleButtonClick("https://twitter.com/gaboruuu")}
+            sx={{ color: "inherit" }}
+          >
+            <XIcon />
+          </IconButton>
+          <IconButton
+            onClick={() =>
+              handleButtonClick(
+                "https://www.linkedin.com/in/gabriel-gabor-9864a6354/"
+              )
+            }
+            sx={{ color: "inherit" }}
+          >
+            <LinkedInIcon />
+          </IconButton>
+        </Box>
+      </Box>
+
+      <Box sx={{ maxWidth: "100%" }}>
+        <img
+          src={home}
+          alt="Home background"
+          style={{ width: "100%", height: "auto" }}
+        />
+      </Box>
+    </Box>
   );
 };
 
