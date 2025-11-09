@@ -1,11 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-
-import "../css/SlideShow.css";
+import { Box } from "@mui/material";
 
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 
@@ -24,11 +19,41 @@ function SlideShow({ imageList }) {
       }}
       navigation={true}
       modules={[Autoplay, Pagination, Navigation]}
-      className="sscomp"
+      style={{
+        width: "100%",
+        height: "100%",
+        marginLeft: "auto",
+        marginRight: "auto",
+      }}
     >
-      {imageList.map((image) => (
-        <SwiperSlide>
-          <img src={image} />
+      {imageList.map((image, index) => (
+        <SwiperSlide key={index}>
+          <Box
+            sx={{
+              textAlign: "center",
+              fontSize: "18px",
+              background: "#fff",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              width: "100%",
+              height: "100%",
+              borderRadius: "16px",
+              overflow: "hidden",
+            }}
+          >
+            <Box
+              component="img"
+              src={image}
+              alt={`Slide ${index + 1}`}
+              sx={{
+                display: "block",
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+              }}
+            />
+          </Box>
         </SwiperSlide>
       ))}
     </Swiper>

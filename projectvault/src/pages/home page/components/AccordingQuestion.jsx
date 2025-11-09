@@ -23,8 +23,8 @@ function AccordingQuestion({ summary, details }) {
     } else {
       setStyle({
         backgroundColor: "#EDEFF1",
-        fontSize: "16px", // Change the font size as desired
-        fontFamily: "Arial, sans-serif", // Change the font family as desired
+        fontSize: "16px",
+        fontFamily: "Arial, sans-serif",
       });
     }
     setClicked(!clicked);

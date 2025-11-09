@@ -1,8 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
-import "../css/ProjectDetail.css";
 import { NavLink } from "react-router-dom";
+import { Box, Typography, Button } from "@mui/material";
 
-import placehodler from "../../../assets/img2.png";
 import SlideShow from "../../../commons/components/SlideShow";
 
 import image1 from "../../../assets/images/slide1.png";
@@ -39,33 +38,62 @@ function ProjectDetail() {
   }, []);
 
   return (
-    <div className="prjH-container">
-      <div className="prjH-main-container" style={{ height: containerHeight }}>
-        <div className="prjH-item-container" ref={ref}>
-          <div className="prjH-text-container">
-            <p className="prjH-info">project details</p>
-            <div className="prjH-title">
-              <h1>Explore</h1>
-              <h1>the Projects</h1>
-            </div>
-            <p className="prjH-description">
-              Feel free to explore my journey as a programmer through the
-              projects I've created. They reflect my growth, challenges, and
-              passion for coding. You can access the page from the button down
-              below or the button from the navigation bar.
-            </p>
-          </div>
-          <div className="prjH-button-container">
-            <NavLink to="/projects" className="prjH-button-nav">
-              <button className="prjH-button">Browse Projects {" > "}</button>
-            </NavLink>
-          </div>
-        </div>
-        <div className="prjH-ss-container">
-          <SlideShow imageList={imageProjects} className="prjH-ss" />
-        </div>
-      </div>
-    </div>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        mb: 10,
+      }}
+    >
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "start",
+          textAlign: "start",
+          gap: 1,
+        }}
+      >
+        <Typography
+          variant="span"
+          sx={{ fontWeight: "bold", textTransform: "uppercase", color: "gray" }}
+        >
+          project details
+        </Typography>
+        <Typography variant="h3" sx={{ fontWeight: "bold" }}>
+          Explore
+        </Typography>
+        <Typography variant="h3" sx={{ fontWeight: "bold" }}>
+          The Projects
+        </Typography>
+        <Typography sx={{ maxWidth: "60%", pt: 2, pb: 4 }}>
+          Feel free to explore my journey as a programmer through the projects
+          I've created. They reflect my growth, challenges, and passion for
+          coding. You can access the page from the button down below or the
+          button from the navigation bar.
+        </Typography>
+        <Button
+          variant="outlined"
+          style={{ color: "black", borderColor: "black" }}
+          component={NavLink}
+          to="/projects"
+        >
+          Browse Projects {" > "}
+        </Button>
+      </Box>
+      <Box
+        sx={{
+          maxWidth: "40%",
+          ml: 5,
+          borderRadius: "16px",
+          border: "2px solid #9c7ea5ff",
+        }}
+        ref={ref}
+      >
+        <SlideShow imageList={imageProjects} />
+      </Box>
+    </Box>
   );
 }
 

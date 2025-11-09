@@ -34,10 +34,46 @@ function Home() {
           <BackGround />
         </Box>
       </Box>
-      <AboutPV />
-      <ProjectDetail />
-      <Question />
-      <SelfComp />
+
+      <Box
+        sx={{
+          maxWidth: "58vw",
+          maxHeight: "auto",
+          margin: "auto",
+          pt: "15vh",
+          pb: "15vh",
+        }}
+      >
+        <AboutPV />
+      </Box>
+      <Box
+        sx={{
+          maxWidth: "55vw",
+          maxHeight: "auto",
+          margin: "auto",
+          pt: "15vh",
+          pb: "15vh",
+        }}
+      >
+        <ProjectDetail />
+      </Box>
+      <Box sx={{ maxWidth: "60vw", margin: "auto", pb: "15vh" }}>
+        <Question />
+      </Box>
+      <Box
+        sx={{
+          background: `linear-gradient(to bottom, rgba(0, 0, 0, 0.3),rgba(0, 0, 0, 0.3)), url(${require("../../assets/background/overlay_2.jpg")})`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          justifyContent: "center",
+          display: "flex",
+          pt: "10vh",
+          pb: "10vh",
+        }}
+      >
+        <SelfComp />
+      </Box>
       <TopButton />
       <SimpleFooter />
     </>

@@ -19,6 +19,7 @@ const Background = () => {
         justifyContent: "space-between",
         alignItems: "center",
         // backgroundColor: "rgba(135, 0, 0, 0.8)",
+        minHeight: "60vh",
       }}
     >
       <Box
@@ -110,7 +111,7 @@ const Background = () => {
         <img
           src={home}
           alt="Home background"
-          style={{ width: "100%", height: "auto" }}
+          style={{ width: "60vh", height: "auto" }}
         />
       </Box>
     </Box>
