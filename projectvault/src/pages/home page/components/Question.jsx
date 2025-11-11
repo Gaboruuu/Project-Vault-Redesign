@@ -1,3 +1,4 @@
+import React from "react";
 import Button from "@mui/material/Button";
 import AccordingQuestion from "./AccordingQuestion.jsx";
 import { Box, Typography } from "@mui/material";
@@ -11,21 +12,25 @@ function Question() {
         justifyContent: "center",
         alignItems: "center",
         height: "auto",
+        px: { xs: 2, sm: 3, md: 0 },
       }}
     >
       <Typography
         variant="h4"
         sx={{
           fontWeight: "bold",
-          pb: 5,
+          pb: { xs: 3, md: 5 },
+          fontSize: { xs: "1.5rem", sm: "2rem", md: "2.125rem" },
+          textAlign: "center",
         }}
       >
         Frequently Asked Questions
       </Typography>
+
       <Box
         sx={{
-          maxWidth: "70%",
-          pb: "15vh",
+          width: { xs: "100%", sm: "90%", md: "70%" },
+          pb: { xs: "8vh", md: "15vh" },
         }}
       >
         <AccordingQuestion
@@ -49,15 +54,16 @@ function Question() {
           details="As a beginner when I started these projects, one of the main challenges I encountered was learning React along the way. However, despite the initial learning curve, the experience proved to be incredibly valuable and rewarding."
         />
       </Box>
+
       <Box
         sx={{
           border: "3px dotted #d1d5db",
           borderRadius: "24px",
           textAlign: "center",
-          maxWidth: "500px",
+          maxWidth: { xs: "90%", sm: "500px" },
           width: "100%",
-          p: 4,
-          py: 5,
+          p: { xs: 3, sm: 4 },
+          py: { xs: 4, sm: 5 },
           height: "auto",
           display: "flex",
           flexDirection: "column",
@@ -79,7 +85,7 @@ function Question() {
           sx={{
             fontWeight: "bold",
             mb: 0.5,
-            fontSize: { xs: "1.75rem", md: "2rem" },
+            fontSize: { xs: "1.5rem", sm: "1.75rem", md: "2rem" },
             background: "linear-gradient(135deg, #1f2937 0%, #4b5563 100%)",
             backgroundClip: "text",
             WebkitBackgroundClip: "text",
@@ -93,9 +99,10 @@ function Question() {
           variant="body1"
           sx={{
             color: "#6b7280",
-            fontSize: "1rem",
-            maxWidth: "400px",
+            fontSize: { xs: "0.9rem", md: "1rem" },
+            maxWidth: { xs: "100%", sm: "400px" },
             lineHeight: 1.6,
+            px: { xs: 2, sm: 0 },
           }}
         >
           Please describe your case to receive the most accurate advice.
@@ -105,9 +112,9 @@ function Question() {
           variant="contained"
           sx={{
             mt: 1.5,
-            px: 4,
+            px: { xs: 3, sm: 4 },
             py: 1.2,
-            fontSize: "0.95rem",
+            fontSize: { xs: "0.85rem", sm: "0.95rem" },
             fontWeight: "600",
             textTransform: "uppercase",
             letterSpacing: "0.5px",
